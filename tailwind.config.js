@@ -12,6 +12,10 @@ export default {
   darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
+      // Layer scale: the sticky header and floating chat sit at z-50; dialogs open above both.
+      zIndex: {
+        modal: '60',
+      },
       fontFamily: {
         sans: ['var(--font-latin)'],
       },

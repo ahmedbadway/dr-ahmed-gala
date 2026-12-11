@@ -237,6 +237,31 @@ html:lang(ar) .uppercase { text-transform: none; }
   [dir="rtl"] .pill-link:hover .pill-arrow { transform: translate(-2px, -1px); }
 }
 
+/* ── Services tiles: details reveal on hover or keyboard focus ─────────────
+   Fine pointers only. Touch has no hover, so a tap opens the dialog instead. */
+.svc-reveal,
+.svc-scrim-hover { opacity: 0; }
+.svc-img { transition: transform 500ms var(--ease-out); }
+.svc-arrow { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .svc-reveal {
+    transform: translateY(10px);
+    transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out);
+  }
+  .svc-scrim-hover { transition: opacity 240ms var(--ease-out); }
+  .svc-tile:hover .svc-reveal,
+  .svc-tile:focus-visible .svc-reveal { opacity: 1; transform: none; }
+  .svc-tile:hover .svc-scrim-hover,
+  .svc-tile:focus-visible .svc-scrim-hover { opacity: 1; }
+  .svc-tile:hover .svc-img { transform: scale(1.05); }
+  .svc-tile:hover .svc-arrow { transform: translate(3px, -3px); }
+  [dir="rtl"] .svc-tile:hover .svc-arrow { transform: translate(-3px, -3px); }
+}
+@media (hover: none), (pointer: coarse) {
+  .svc-reveal,
+  .svc-scrim-hover { display: none; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
@@ -257,5 +282,9 @@ html:lang(ar) .uppercase { text-transform: none; }
   .fade-in-up { animation: none; }
   .pill-link:active { transform: none; }
   .pill-link:hover .pill-arrow,
-  [dir="rtl"] .pill-link:hover .pill-arrow { transform: none; }
+  [dir="rtl"] .pill-link:hover .pill-arrow,
+  .svc-tile:hover .svc-img,
+  .svc-tile:hover .svc-arrow,
+  [dir="rtl"] .svc-tile:hover .svc-arrow { transform: none; }
+  .svc-reveal { transform: none; transition: opacity 150ms linear; }
 }
