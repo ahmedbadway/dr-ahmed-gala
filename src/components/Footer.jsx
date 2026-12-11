@@ -1,5 +1,7 @@
 import { Phone } from '@phosphor-icons/react'
 import { useLang } from '../context/languageStore'
+import { CONTACT } from '../data/Config'
+import { LINKS } from '../utils/ConfigHelpers'
 
 function InstagramIcon() {
   return (
@@ -61,21 +63,27 @@ export default function Footer() {
             <p className="text-footer-muted text-sm leading-relaxed max-w-xs mb-2">{t('footer_tagline')}</p>
             <p className="text-footer-muted text-xs mb-6">{t('footer_location')}</p>
             <div className="flex items-center gap-4" dir="ltr">
-              <a href="https://instagram.com/drahmedgalal.g" target="_blank" rel="noopener noreferrer"
-                title="Instagram @drahmedgalal.g"
-                className="hover:scale-110 transition-transform duration-200 block">
-                <InstagramIcon />
-              </a>
-              <a href="https://tiktok.com/@drahmedgalal_g" target="_blank" rel="noopener noreferrer"
-                title="TikTok @drahmedgalal_g"
-                className="hover:scale-110 transition-transform duration-200 block">
-                <TikTokIcon />
-              </a>
-              <a href="tel:+201113337472"
-                className="w-10 h-10 bg-footer-strong/10 rounded-lg flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-200"
-                title="+20 111 333 7472">
-                <Phone weight="fill" className="w-4 h-4 text-footer-strong" />
-              </a>
+              {LINKS.instagram && (
+                <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer"
+                  title={`Instagram @${CONTACT.instagram}`}
+                  className="hover:scale-110 transition-transform duration-200 block">
+                  <InstagramIcon />
+                </a>
+              )}
+              {LINKS.tiktok && (
+                <a href={LINKS.tiktok} target="_blank" rel="noopener noreferrer"
+                  title={`TikTok @${CONTACT.tiktok}`}
+                  className="hover:scale-110 transition-transform duration-200 block">
+                  <TikTokIcon />
+                </a>
+              )}
+              {LINKS.tel && (
+                <a href={LINKS.tel}
+                  className="w-10 h-10 bg-footer-strong/10 rounded-lg flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-200"
+                  title={CONTACT.phone}>
+                  <Phone weight="fill" className="w-4 h-4 text-footer-strong" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -102,7 +110,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Dr. Ahmed Galal. {t('footer_copy')}
           </p>
           <p className="text-footer-muted text-xs" dir="ltr">
-            galal.ahmedamer@gmail.com · +20 111 333 7472
+            {[CONTACT.email, CONTACT.phone].filter(Boolean).join(' · ')}
           </p>
         </div>
       </div>

@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { Globe, Check, CaretDown, CircleHalf } from '@phosphor-icons/react'
 import { useLang } from '../context/languageStore'
 import { useTheme } from '../utils/themeStore'
+import { CONTACT } from '../data/Config'
+import { LINKS, VISIBLE_GALLERY } from '../utils/ConfigHelpers'
 
 const LANGS = [
   { code: 'en', label: 'English' },
@@ -93,10 +95,11 @@ export default function Header() {
   const navLinks = [
     { label: t('nav_about'),    href: '#about' },
     { label: t('nav_services'), href: '#services' },
-    { label: t('nav_gallery'),  href: '#gallery' },
+    // The gallery section only renders when Config.js switches on at least one category.
+    VISIBLE_GALLERY.length > 0 && { label: t('nav_gallery'), href: '#gallery' },
     { label: t('faq_title'),    href: '#faq' },
     { label: t('nav_contact'),  href: '#contact' },
-  ]
+  ].filter(Boolean)
 
   return (
     <header
@@ -125,9 +128,11 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3" dir="ltr">
           <LangDropdown lang={lang} setLang={setLang} t={t} />
           <ThemeToggle t={t} />
-          <a href="tel:+20111333472" className="text-sm font-medium text-primary-text hover:underline hidden lg:block">
-            +20 111 333 7472
-          </a>
+          {LINKS.tel && (
+            <a href={LINKS.tel} className="text-sm font-medium text-primary-text hover:underline hidden lg:block">
+              {CONTACT.phone}
+            </a>
+          )}
           <a href="#contact" className="bg-primary text-primary-fg text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-primary-hover transition-colors duration-200">
             {t('nav_cta')}
           </a>
