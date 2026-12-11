@@ -109,19 +109,10 @@ export const translations = {
     exc_p2_title: "Artistic Precision",  exc_p2_desc: "Facial harmony, natural balance, individualized approach",
     exc_p3_title: "Long-term Vision",    exc_p3_desc: "Sustainable results, skin health, aging gracefully",
 
-    // ── Testimonials ──────────────────────────────────────────
-    test_badge:    "Patient Stories",
-    test_title1:   "Real Results from",
-    test_title2:   "Real Patients",
+    // ── Testimonials (the reviews themselves live in src/data/Config.js) ──
+    test_title:    "What Our Patients Say",
     test_subtitle: "Hear directly from our patients about their experience at Dr. Ahmed Galal Clinic.",
-    test1_name: "Sarah M.", test1_role: "Facial Aesthetics Patient",
-    test1_text: "Dr. Galal completely transformed my skin. The anti-aging treatment was virtually painless and the results were visible within days. Absolutely the most professional clinic I have ever visited.",
-    test2_name: "Mona K.",  test2_role: "Skin Rejuvenation Patient",
-    test2_text: "Best clinic in Cairo without question. The team is kind, the environment is pristine, and my results far exceeded my expectations. I finally feel confident in my skin again.",
-    test3_name: "Omar R.",  test3_role: "Hair Restoration Patient",
-    test3_text: "The hair restoration treatment has been life-changing. After just three PRP sessions my hair is noticeably thicker and fuller. I highly recommend Dr. Galal to anyone experiencing hair loss.",
-    test4_name: "Nadia S.", test4_role: "Fillers & Botox Patient",
-    test4_text: "I was nervous about fillers but Dr. Galal put me completely at ease. The result looks incredibly natural — exactly what I wanted. I will not go anywhere else now.",
+    test_rating:   "Rated {n} out of 5",
 
     // ── BeforeAfter ───────────────────────────────────────────
     ba_badge:    "Real Transformations",
@@ -324,19 +315,10 @@ export const translations = {
     exc_p2_title: "الدقة الفنية",     exc_p2_desc: "تناسق الوجه، التوازن الطبيعي، النهج الفردي",
     exc_p3_title: "الرؤية طويلة المدى",exc_p3_desc: "نتائج مستدامة، صحة البشرة، الشيخوخة بأناقة",
 
-    // ── Testimonials ──────────────────────────────────────────
-    test_badge:    "قصص المرضى",
-    test_title1:   "نتائج حقيقية من",
-    test_title2:   "مرضى حقيقيين",
+    // ── Testimonials (the reviews themselves live in src/data/Config.js) ──
+    test_title:    "ماذا يقول مرضانا",
     test_subtitle: "اسمع مباشرة من مرضانا عن تجربتهم في عيادة الدكتور أحمد جلال.",
-    test1_name: "سارة م.", test1_role: "مريضة تجميل الوجه",
-    test1_text: "الدكتور جلال غيّر بشرتي تماماً. كان العلاج المضاد للشيخوخة غير مؤلم تقريباً والنتائج ظهرت في أيام. أكثر عيادة احترافية زرتها في حياتي.",
-    test2_name: "منى ك.",  test2_role: "مريضة تجديد البشرة",
-    test2_text: "أفضل عيادة في القاهرة بلا شك. الفريق لطيف والبيئة نظيفة ونتائجي تجاوزت توقعاتي. أشعر أخيراً بالثقة ببشرتي.",
-    test3_name: "عمر ر.",  test3_role: "مريض زراعة الشعر",
-    test3_text: "علاج استعادة الشعر غيّر حياتي. بعد ثلاث جلسات PRP فقط أصبح شعري أكثر كثافة. أنصح بشدة بالدكتور جلال لكل من يعاني من تساقط الشعر.",
-    test4_name: "نادية س.",test4_role: "مريضة فيلر وبوتوكس",
-    test4_text: "كنت قلقة من الفيلر لكن الدكتور جلال طمأنني تماماً. النتيجة تبدو طبيعية بشكل لا يصدق — تماماً ما أردته. لن أذهب إلى مكان آخر.",
+    test_rating:   "التقييم {n} من 5",
 
     // ── BeforeAfter ───────────────────────────────────────────
     ba_badge:    "تحولات حقيقية",
