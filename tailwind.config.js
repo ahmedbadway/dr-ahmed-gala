@@ -52,6 +52,7 @@ export default {
           to: token('instagram-to'),
         },
         photo: token('photo-fg'),
+        scrim: token('scrim'),
       },
     },
   },

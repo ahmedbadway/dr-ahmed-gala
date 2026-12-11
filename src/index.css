@@ -102,6 +102,8 @@
   --instagram-via: 0.56 0.21 28;
   --instagram-to: 0.56 0.14 55;
   --photo-fg: 0.99 0.004 85;          /* text laid over photos (scrim keeps it readable) */
+  --scrim: 0.2 0.012 200;             /* dark tint under text on photos and behind dialogs (same in both modes) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* elevation */
   --shadow-hover: 0 20px 48px oklch(0.431 0.054 174 / 0.14);
@@ -224,6 +226,17 @@ html:lang(ar) .uppercase { text-transform: none; }
   animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ── Pill link (Hero, About, Services dialog) ─────────────────────────── */
+.pill-link {
+  transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.pill-link:active { transform: scale(0.97); }
+.pill-arrow { transition: transform 220ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pill-link:hover .pill-arrow { transform: translate(2px, -1px); }
+  [dir="rtl"] .pill-link:hover .pill-arrow { transform: translate(-2px, -1px); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
@@ -242,4 +255,7 @@ html:lang(ar) .uppercase { text-transform: none; }
   .card-hover,
   .card-hover:hover { transition: none; transform: none; }
   .fade-in-up { animation: none; }
+  .pill-link:active { transform: none; }
+  .pill-link:hover .pill-arrow,
+  [dir="rtl"] .pill-link:hover .pill-arrow { transform: none; }
 }
