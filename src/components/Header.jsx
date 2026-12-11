@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
 import { Globe, Check, CaretDown, CircleHalf } from '@phosphor-icons/react'
-import { LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react'
 import { useLang } from '../context/languageStore'
 import { useTheme } from '../utils/themeStore'
 
@@ -63,7 +62,6 @@ function LangDropdown({ lang, setLang, t }) {
 // Sits beside the language switch and shares its button shape.
 function ThemeToggle({ t }) {
   const { theme, toggleTheme } = useTheme()
-  const reduceMotion = useReducedMotion()
   const isDark = theme === 'dark'
 
   return (
@@ -74,16 +72,9 @@ function ThemeToggle({ t }) {
       title={t(isDark ? 'theme_to_light' : 'theme_to_dark')}
       className="flex items-center justify-center w-9 h-9 rounded-lg text-primary-text hover:bg-dark/5 transition-colors duration-200"
     >
-      <LazyMotion features={domAnimation}>
-        <m.span
-          className="flex"
-          initial={false}
-          animate={{ rotate: isDark ? 180 : 0 }}
-          transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 220, damping: 22 }}
-        >
-          <CircleHalf className="w-5 h-5" weight="duotone" />
-        </m.span>
-      </LazyMotion>
+      <span className={`flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isDark ? 'rotate-180' : ''}`}>
+        <CircleHalf className="w-5 h-5" weight="duotone" />
+      </span>
     </button>
   )
 }
