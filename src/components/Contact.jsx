@@ -1,42 +1,45 @@
-import { useState, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { CheckCircle, Phone, MapPin, EnvelopeSimple, InstagramLogo, TiktokLogo, Clock } from '@phosphor-icons/react'
+import { ArrowUpRight, CaretDown, CheckCircle, CircleNotch, Clock, WhatsappLogo } from '@phosphor-icons/react'
 import { useLang } from '../context/languageStore'
-import { useReveal } from '../utils/useReveal'
+import { CLINICS, CONTACT } from '../data/Config'
+import { LINKS, pick } from '../utils/ConfigHelpers'
+import { FadeUp, MaskLine, MotionScope } from './Reveal'
+import PillLink from './PillLink'
 
 const EMAILJS_SERVICE  = 'ahmedbooks'
 const EMAILJS_TEMPLATE = 'template_u81hvqb'
 const EMAILJS_KEY      = 'ju5jjkSKHDueNCnrd'
 
-const treatmentKeys = ['treat_opt1','treat_opt2','treat_opt3','treat_opt4','treat_opt5','treat_opt6']
+const TREATMENT_KEYS = ['treat_opt1', 'treat_opt2', 'treat_opt3', 'treat_opt4', 'treat_opt5', 'treat_opt6']
+const EMPTY_FORM = { name: '', phone: '', email: '', treatment: '', message: '' }
 
-const clinicInfo = [
-  {
-    Icon: MapPin, titleKey: 'contact_c1_title',
-    lines: ['Izar Plaza Mall', 'Palm Hills, Sheikh Zayed, Cairo'],
-    schedule: 'Wed: 3 PM – 8 PM',
-  },
-  {
-    Icon: MapPin, titleKey: 'contact_c2_title',
-    lines: ['Concord Plaza Mall', '90th Street, New Cairo, Cairo'],
-    schedule: 'Mon: 5–9 PM · Tue: 1–8 PM',
-  },
-  {
-    Icon: Phone, titleKey: 'contact_phone_title',
-    lines: ['+20 111 333 7472'],
-  },
-  {
-    Icon: EnvelopeSimple, titleKey: 'contact_email_title',
-    lines: ['galal.ahmedamer@gmail.com'],
-  },
-]
+const FIELD =
+  'block w-full border border-muted/80 bg-cream px-4 text-dark transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-primary-text focus:outline-none focus:ring-2 focus:ring-primary-text/20'
+const LABEL = 'mb-2 block text-sm font-semibold text-dark'
+const TEXT_LINK =
+  'font-semibold text-primary-text underline decoration-primary-text/30 underline-offset-[6px] transition-colors duration-200 hover:decoration-primary-text focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-text'
 
-export default function Contact() {
-  const [form, setForm]     = useState({ name: '', phone: '', email: '', treatment: '', message: '' })
+function Field({ label, id, children }) {
+  return (
+    <div>
+      <label htmlFor={id} className={LABEL}>{label}</label>
+      {children}
+    </div>
+  )
+}
+
+function BookingForm({ t }) {
+  const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle')
-  const formRef    = useRef(null)
-  const sectionRef = useReveal({ threshold: 0.1 })
-  const { t } = useLang()
+  const doneRef = useRef(null)
+  const id = useId()
+  const sending = status === 'sending'
+
+  // Move focus to the confirmation so keyboard and screen reader users land on it.
+  useEffect(() => {
+    if (status === 'success') doneRef.current?.focus()
+  }, [status])
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -46,130 +49,196 @@ export default function Contact() {
     try {
       await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, { ...form }, EMAILJS_KEY)
       setStatus('success')
-      setForm({ name: '', phone: '', email: '', treatment: '', message: '' })
+      setForm(EMPTY_FORM)
     } catch {
       setStatus('error')
     }
   }
 
-  const inputCls = "w-full px-4 py-3 bg-card border border-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-text/30 focus:border-primary-text transition-all"
+  if (status === 'success') {
+    return (
+      <div role="status" className="flex min-h-[28rem] flex-col items-start justify-center">
+        <CheckCircle weight="duotone" className="size-12 text-primary-text" aria-hidden="true" />
+        <h3 ref={doneRef} tabIndex={-1} className="mt-5 text-2xl font-semibold text-dark focus:outline-none">
+          {t('contact_success_h')}
+        </h3>
+        <p className="mt-2 max-w-[40ch] leading-relaxed text-body">{t('contact_success_p')}</p>
+        <button type="button" onClick={() => setStatus('idle')} className={`mt-8 text-[0.95rem] ${TEXT_LINK}`}>
+          {t('contact_btn_again')}
+        </button>
+      </div>
+    )
+  }
 
   return (
-    <section id="contact" className="bg-card py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-accent-text text-xs font-bold tracking-widest uppercase mb-3">{t('contact_badge')}</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-4">{t('contact_title')}</h2>
-          <p className="text-muted max-w-xl mx-auto">{t('contact_subtitle')}</p>
-        </div>
-
-        <div ref={sectionRef} className="grid lg:grid-cols-2 gap-12">
-
-          {/* Form */}
-          <div className="bg-cream rounded-2xl p-8 border border-line">
-            {status === 'success' ? (
-              <div className="text-center py-12">
-                <CheckCircle weight="fill" className="w-12 h-12 text-primary-text mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-primary-text mb-2">{t('contact_success_h')}</h3>
-                <p className="text-muted">{t('contact_success_p')}</p>
-                <button onClick={() => setStatus('idle')} className="mt-6 text-sm text-primary-text underline">
-                  {t('contact_btn_again')}
-                </button>
-              </div>
-            ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-body mb-1.5">{t('contact_lbl_name')}</label>
-                    <input type="text" name="name" required value={form.name} onChange={handleChange}
-                      placeholder={t('contact_ph_name')} className={inputCls} />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-body mb-1.5">{t('contact_lbl_phone')}</label>
-                    <input type="tel" name="phone" required value={form.phone} onChange={handleChange}
-                      placeholder={t('contact_ph_phone')} className={inputCls} />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-body mb-1.5">{t('contact_lbl_email')}</label>
-                  <input type="email" name="email" value={form.email} onChange={handleChange}
-                    placeholder={t('contact_ph_email')} className={inputCls} />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-body mb-1.5">{t('contact_lbl_treat')}</label>
-                  <select name="treatment" value={form.treatment} onChange={handleChange}
-                    className={`${inputCls} text-body`}>
-                    <option value="">{t('contact_ph_treat')}</option>
-                    {treatmentKeys.map((key) => (
-                      <option key={key} value={t(key)}>{t(key)}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-body mb-1.5">{t('contact_lbl_msg')}</label>
-                  <textarea name="message" value={form.message} onChange={handleChange} rows={4}
-                    placeholder={t('contact_ph_msg')}
-                    className={`${inputCls} resize-none`} />
-                </div>
-
-                {status === 'error' && (
-                  <p className="text-danger text-sm text-center">{t('contact_error')}</p>
-                )}
-
-                <div className="flex items-center gap-4 pt-2">
-                  <button type="submit" disabled={status === 'sending'}
-                    className="flex-1 bg-primary text-primary-fg font-semibold py-3.5 rounded-xl hover:bg-primary-hover transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed">
-                    {status === 'sending' ? t('contact_sending') : t('contact_btn_book')}
-                  </button>
-                  <a href="tel:+201113337472"
-                    className="flex-1 border border-primary-text text-primary-text font-semibold py-3.5 rounded-xl text-center hover:bg-primary-soft transition-colors duration-200 text-sm flex items-center justify-center gap-2">
-                    <Phone weight="fill" className="w-4 h-4" /> {t('contact_btn_call')}
-                  </a>
-                </div>
-              </form>
-            )}
-          </div>
-
-          {/* Contact info */}
-          <div className="flex flex-col gap-6">
-            <div>
-              <h3 className="font-bold text-xl text-dark mb-2">{t('contact_info_h')}</h3>
-              <p className="text-muted text-sm">{t('contact_info_p')}</p>
-            </div>
-
-            {clinicInfo.map((item) => (
-              <div key={item.titleKey} className="flex items-start gap-4 p-5 bg-cream rounded-xl border border-line">
-                <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
-                  <item.Icon weight="fill" className="w-5 h-5 text-primary-fg" />
-                </div>
-                <div>
-                  <p className="font-semibold text-sm text-dark mb-1">{t(item.titleKey)}</p>
-                  {item.lines.map((line) => (
-                    <p key={line} className="text-muted text-sm">{line}</p>
-                  ))}
-                  {item.schedule && (
-                    <p className="text-muted text-sm flex items-center gap-1.5 mt-0.5">
-                      <Clock className="w-3.5 h-3.5 flex-shrink-0" /> {item.schedule}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-
-            <div className="flex items-center gap-3 mt-2">
-              <p className="text-sm font-semibold text-body">{t('contact_follow')}</p>
-              <a href="https://instagram.com/drahmedgalal.g" target="_blank" rel="noopener noreferrer"
-                className="text-xs font-medium text-primary-text bg-primary-soft px-3 py-1.5 rounded-lg hover:bg-primary-soft-hover transition-colors flex items-center gap-1.5">
-                <InstagramLogo weight="fill" className="w-3.5 h-3.5" /> @drahmedgalal.g
-              </a>
-              <a href="https://tiktok.com/@drahmedgalal_g" target="_blank" rel="noopener noreferrer"
-                className="text-xs font-medium text-primary-text bg-primary-soft px-3 py-1.5 rounded-lg hover:bg-primary-soft-hover transition-colors flex items-center gap-1.5">
-                <TiktokLogo weight="fill" className="w-3.5 h-3.5" /> @drahmedgalal_g
-              </a>
-            </div>
-          </div>
-        </div>
+    <form onSubmit={handleSubmit} aria-busy={sending} className="grid gap-5 sm:grid-cols-2">
+      <Field label={t('contact_lbl_name')} id={`${id}-name`}>
+        <input id={`${id}-name`} type="text" name="name" required autoComplete="name"
+          value={form.name} onChange={handleChange} placeholder={t('contact_ph_name')} className={`${FIELD} h-12`} />
+      </Field>
+      <Field label={t('contact_lbl_phone')} id={`${id}-phone`}>
+        <input id={`${id}-phone`} type="tel" name="phone" required autoComplete="tel" inputMode="tel" dir="ltr"
+          value={form.phone} onChange={handleChange} placeholder={t('contact_ph_phone')} className={`${FIELD} h-12 rtl:text-end`} />
+      </Field>
+      <div className="sm:col-span-2">
+        <Field label={t('contact_lbl_email')} id={`${id}-email`}>
+          <input id={`${id}-email`} type="email" name="email" autoComplete="email" dir="ltr"
+            value={form.email} onChange={handleChange} placeholder={t('contact_ph_email')} className={`${FIELD} h-12 rtl:text-end`} />
+        </Field>
       </div>
-    </section>
+      <div className="sm:col-span-2">
+        <Field label={t('contact_lbl_treat')} id={`${id}-treat`}>
+          <div className="relative">
+            <select id={`${id}-treat`} name="treatment" value={form.treatment} onChange={handleChange}
+              className={`${FIELD} h-12 cursor-pointer appearance-none pe-11`}>
+              <option value="">{t('contact_ph_treat')}</option>
+              {TREATMENT_KEYS.map((key) => (
+                <option key={key} value={t(key)}>{t(key)}</option>
+              ))}
+            </select>
+            <CaretDown weight="bold" className="pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
+          </div>
+        </Field>
+      </div>
+      <div className="sm:col-span-2">
+        <Field label={t('contact_lbl_msg')} id={`${id}-msg`}>
+          <textarea id={`${id}-msg`} name="message" rows={4}
+            value={form.message} onChange={handleChange} placeholder={t('contact_ph_msg')} className={`${FIELD} resize-none py-3`} />
+        </Field>
+      </div>
+
+      {status === 'error' && (
+        <div role="alert" className="bg-danger/10 px-4 py-3 text-sm leading-relaxed text-danger sm:col-span-2">
+          {t('contact_error')}
+          {LINKS.whatsapp && (
+            <>
+              {' '}
+              <a href={LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+                {t('contact_whatsapp')}
+              </a>
+            </>
+          )}
+        </div>
+      )}
+
+      <div className="pt-2 sm:col-span-2">
+        <PillLink
+          type="submit"
+          disabled={sending}
+          icon={sending ? CircleNotch : ArrowUpRight}
+          className={`w-full sm:w-auto ${sending ? 'cursor-wait opacity-75 [&_svg]:motion-safe:animate-spin' : ''}`}
+        >
+          {sending ? t('contact_sending') : t('contact_btn_book')}
+        </PillLink>
+      </div>
+    </form>
+  )
+}
+
+function ClinicCard({ clinic, lang, t }) {
+  return (
+    <li className="py-6">
+      <h4 className="text-lg font-semibold text-dark">{pick(clinic.name, lang)}</h4>
+      <address className="mt-1 not-italic leading-relaxed text-body">
+        {pick(clinic.address, lang).map((line) => (
+          <span key={line} className="block">{line}</span>
+        ))}
+      </address>
+      <ul className="mt-3 space-y-1">
+        {pick(clinic.hours, lang).map((line) => (
+          <li key={line} className="flex items-center gap-2 text-sm text-body">
+            <Clock weight="duotone" className="size-4 shrink-0 text-primary-text" aria-hidden="true" />
+            {line}
+          </li>
+        ))}
+      </ul>
+      {clinic.mapUrl && (
+        <a href={clinic.mapUrl} target="_blank" rel="noopener noreferrer"
+          className={`mt-4 inline-flex items-center gap-1.5 text-sm ${TEXT_LINK}`}>
+          {t('contact_directions')}
+          <ArrowUpRight weight="bold" className="size-3.5 rtl:-scale-x-100" aria-hidden="true" />
+        </a>
+      )}
+    </li>
+  )
+}
+
+export default function Contact() {
+  const { t, lang } = useLang()
+  const socials = [
+    LINKS.instagram && { href: LINKS.instagram, label: 'Instagram', handle: CONTACT.instagram },
+    LINKS.tiktok && { href: LINKS.tiktok, label: 'TikTok', handle: CONTACT.tiktok },
+  ].filter(Boolean)
+
+  return (
+    <MotionScope>
+      <section id="contact" className="bg-cream py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-semibold leading-[1.08] tracking-tight text-dark sm:text-5xl lg:text-6xl">
+            <MaskLine inView>{t('contact_title')}</MaskLine>
+          </h2>
+          <FadeUp as="p" delay={0.12} className="mt-5 max-w-[52ch] text-lg leading-relaxed text-body">
+            {t('contact_subtitle')}
+          </FadeUp>
+
+          <div className="mt-12 grid gap-x-12 gap-y-14 md:mt-16 lg:grid-cols-12">
+            {/* Booking form */}
+            <FadeUp className="border border-line bg-card p-6 sm:p-8 lg:col-span-7 lg:self-start lg:p-10">
+              <BookingForm t={t} />
+            </FadeUp>
+
+            {/* Clinics and direct lines */}
+            <FadeUp delay={0.08} className="lg:col-span-5">
+              <h3 className="text-xl font-semibold text-dark">{t('contact_info_h')}</h3>
+              <p className="mt-2 max-w-[46ch] leading-relaxed text-body">{t('contact_info_p')}</p>
+
+              <ul className="mt-6 divide-y divide-line border-y border-line">
+                {CLINICS.map((clinic) => (
+                  <ClinicCard key={clinic.name.en} clinic={clinic} lang={lang} t={t} />
+                ))}
+              </ul>
+
+              {LINKS.whatsapp && (
+                <PillLink href={LINKS.whatsapp} icon={WhatsappLogo} target="_blank" rel="noopener noreferrer" className="mt-8">
+                  {t('contact_whatsapp')}
+                </PillLink>
+              )}
+
+              <dl className="mt-8 grid gap-x-6 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-3">
+                {CONTACT.phone && (
+                  <>
+                    <dt className="mt-3 text-muted first:mt-0 sm:mt-0">{t('contact_phone_title')}</dt>
+                    <dd>
+                      <a href={LINKS.tel} className={TEXT_LINK}><bdi dir="ltr">{CONTACT.phone}</bdi></a>
+                    </dd>
+                  </>
+                )}
+                {CONTACT.email && (
+                  <>
+                    <dt className="mt-3 text-muted first:mt-0 sm:mt-0">{t('contact_email_title')}</dt>
+                    <dd className="min-w-0">
+                      <a href={LINKS.email} className={TEXT_LINK}><bdi dir="ltr">{CONTACT.email}</bdi></a>
+                    </dd>
+                  </>
+                )}
+                {socials.length > 0 && (
+                  <>
+                    <dt className="mt-3 text-muted first:mt-0 sm:mt-0">{t('contact_follow')}</dt>
+                    <dd className="flex flex-wrap gap-x-5 gap-y-1">
+                      {socials.map((s) => (
+                        <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                          {s.label}
+                          <span className="sr-only"> <bdi dir="ltr">@{s.handle}</bdi></span>
+                        </a>
+                      ))}
+                    </dd>
+                  </>
+                )}
+              </dl>
+            </FadeUp>
+          </div>
+        </div>
+      </section>
+    </MotionScope>
   )
 }
