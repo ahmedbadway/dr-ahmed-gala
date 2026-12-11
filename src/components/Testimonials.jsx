@@ -35,29 +35,29 @@ export default function Testimonials() {
   }, [])
 
   return (
-    <section className="bg-white py-20 lg:py-28 overflow-hidden">
+    <section className="bg-card py-20 lg:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-[#836d51] text-xs font-bold tracking-widest uppercase mb-3">{t('test_badge')}</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-[rgb(45,52,54)] mb-4">
+          <p className="text-accent-text text-xs font-bold tracking-widest uppercase mb-3">{t('test_badge')}</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-4">
             {t('test_title1')}{' '}
-            <span className="text-[#2d5a4e] italic">{t('test_title2')}</span>
+            <span className="text-primary-text italic">{t('test_title2')}</span>
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">{t('test_subtitle')}</p>
+          <p className="text-muted max-w-xl mx-auto">{t('test_subtitle')}</p>
         </div>
 
         <div ref={ref} style={{ opacity: 0, scrollbarWidth: 'none' }}
           className="flex gap-5 overflow-x-auto pb-4 md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible">
           {testimonialsMeta.map((item) => (
             <div key={item.nameKey}
-              className="card-hover bg-[#f9f7f4] rounded-2xl p-6 shadow-sm border border-gray-100 flex-shrink-0 w-72 md:w-auto flex flex-col gap-4">
+              className="card-hover bg-cream rounded-2xl p-6 shadow-sm border border-line flex-shrink-0 w-72 md:w-auto flex flex-col gap-4">
               <Stars count={item.stars} />
-              <p className="text-gray-600 text-sm leading-relaxed flex-1">"{t(item.textKey)}"</p>
-              <div className="flex items-center gap-3 pt-3 border-t border-gray-200">
+              <p className="text-body text-sm leading-relaxed flex-1">"{t(item.textKey)}"</p>
+              <div className="flex items-center gap-3 pt-3 border-t border-line">
                 <img src={item.avatar} alt={t(item.nameKey)} className="w-10 h-10 rounded-full object-cover" />
                 <div>
-                  <p className="font-bold text-sm text-[rgb(45,52,54)]">{t(item.nameKey)}</p>
-                  <p className="text-xs text-gray-400">{t(item.roleKey)}</p>
+                  <p className="font-bold text-sm text-dark">{t(item.nameKey)}</p>
+                  <p className="text-xs text-muted">{t(item.roleKey)}</p>
                 </div>
               </div>
             </div>

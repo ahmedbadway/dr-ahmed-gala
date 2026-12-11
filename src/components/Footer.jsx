@@ -46,20 +46,20 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[rgb(45,52,54)] text-gray-300">
+    <footer className="bg-footer text-footer-fg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-5" dir="ltr">
-              <div className="w-9 h-9 rounded-full bg-[#2d5a4e] flex items-center justify-center">
-                <span className="text-white font-bold text-sm">AG</span>
+              <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center">
+                <span className="text-primary-fg font-bold text-sm">AG</span>
               </div>
-              <span className="font-bold text-white text-lg">Dr. Ahmed Galal</span>
+              <span className="font-bold text-footer-strong text-lg">Dr. Ahmed Galal</span>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-2">{t('footer_tagline')}</p>
-            <p className="text-gray-400 text-xs mb-6">{t('footer_location')}</p>
+            <p className="text-footer-muted text-sm leading-relaxed max-w-xs mb-2">{t('footer_tagline')}</p>
+            <p className="text-footer-muted text-xs mb-6">{t('footer_location')}</p>
             <div className="flex items-center gap-4" dir="ltr">
               <a href="https://instagram.com/drahmedgalal.g" target="_blank" rel="noopener noreferrer"
                 title="Instagram @drahmedgalal.g"
@@ -72,20 +72,20 @@ export default function Footer() {
                 <TikTokIcon />
               </a>
               <a href="tel:+201113337472"
-                className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-[#2d5a4e] hover:scale-110 transition-all duration-200"
+                className="w-10 h-10 bg-footer-strong/10 rounded-lg flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-200"
                 title="+20 111 333 7472">
-                <Phone weight="fill" className="w-4 h-4 text-white" />
+                <Phone weight="fill" className="w-4 h-4 text-footer-strong" />
               </a>
             </div>
           </div>
 
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title}>
-              <h4 className="font-bold text-white text-sm mb-5">{title}</h4>
+              <h4 className="font-bold text-footer-strong text-sm mb-5">{title}</h4>
               <ul className="space-y-2.5">
                 {links.map((link) => (
                   <li key={link}>
-                    <a href="#" className="text-gray-400 text-sm hover:text-white transition-colors duration-200">
+                    <a href="#" className="text-footer-muted text-sm hover:text-footer-strong transition-colors duration-200">
                       {link}
                     </a>
                   </li>
@@ -96,12 +96,12 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-footer-strong/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-gray-400 text-xs">
+          <p className="text-footer-muted text-xs">
             © {new Date().getFullYear()} Dr. Ahmed Galal. {t('footer_copy')}
           </p>
-          <p className="text-gray-400 text-xs" dir="ltr">
+          <p className="text-footer-muted text-xs" dir="ltr">
             galal.ahmedamer@gmail.com · +20 111 333 7472
           </p>
         </div>

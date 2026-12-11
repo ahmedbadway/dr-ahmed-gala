@@ -16,13 +16,13 @@ function TreatmentGroup({ group, t }) {
 
   return (
     <div ref={ref} className="mb-14">
-      <h3 className="text-xl font-bold text-[rgb(45,52,54)] mb-5 flex items-center gap-3">
-        <span className="w-8 h-0.5 bg-[#c9a87c] inline-block" />
+      <h3 className="text-xl font-bold text-dark mb-5 flex items-center gap-3">
+        <span className="w-8 h-0.5 bg-accent inline-block" />
         {t(group.titleKey)}
       </h3>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {group.images.map((img) => (
-          <div key={img} className="overflow-hidden rounded-xl shadow-sm border border-gray-100 bg-white card-hover aspect-[4/5]">
+          <div key={img} className="overflow-hidden rounded-xl shadow-sm border border-line bg-card card-hover aspect-[4/5]">
             <img
               src={`${BASE}images/before-after/${group.folder}/${img}`}
               alt={t(group.titleKey)}
@@ -40,15 +40,15 @@ export default function BeforeAfter() {
   const { t } = useLang()
 
   return (
-    <section id="gallery" className="bg-[#f9f7f4] py-20 lg:py-28">
+    <section id="gallery" className="bg-cream py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-[#836d51] text-xs font-bold tracking-widest uppercase mb-3">{t('ba_badge')}</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-[rgb(45,52,54)] mb-4">
+          <p className="text-accent-text text-xs font-bold tracking-widest uppercase mb-3">{t('ba_badge')}</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-4">
             {t('ba_title1')}{' '}
-            <span className="text-[#2d5a4e]">{t('ba_title2')}</span>
+            <span className="text-primary-text">{t('ba_title2')}</span>
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">{t('ba_subtitle')}</p>
+          <p className="text-muted max-w-xl mx-auto">{t('ba_subtitle')}</p>
         </div>
         {groupsMeta.map((group) => (
           <TreatmentGroup key={group.folder} group={group} t={t} />

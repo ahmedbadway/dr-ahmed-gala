@@ -1,19 +1,57 @@
 /** @type {import('tailwindcss').Config} */
+
+// Every color reads a CSS variable defined in src/index.css (light + dark sets).
+// `<alpha-value>` lets Tailwind opacity modifiers work: bg-primary/10, border-line/50.
+const token = (name) => `oklch(var(--${name}) / <alpha-value>)`
+
 export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['var(--font-latin)'],
       },
       colors: {
-        primary: '#2d5a4e',
-        accent: '#c9a87c',
-        cream: '#f9f7f4',
-        dark: 'rgb(45 52 54)',
+        primary: {
+          DEFAULT: token('primary'),
+          hover: token('primary-hover'),
+          fg: token('primary-fg'),
+          text: token('primary-text'),
+          soft: token('primary-soft'),
+          'soft-hover': token('primary-soft-hover'),
+        },
+        accent: {
+          DEFAULT: token('accent'),
+          text: token('accent-text'),
+          fg: token('accent-fg'),
+        },
+        cream: token('surface'),   // page background
+        dark: token('text'),       // strong text (flips to light in dark mode)
+        card: token('card'),
+        body: token('body'),
+        muted: token('muted'),
+        line: {
+          DEFAULT: token('line'),
+          soft: token('line-soft'),
+        },
+        footer: {
+          DEFAULT: token('footer'),
+          strong: token('footer-strong'),
+          fg: token('footer-fg'),
+          muted: token('footer-muted'),
+        },
+        danger: token('danger'),
+        whatsapp: token('whatsapp'),
+        instagram: {
+          from: token('instagram-from'),
+          via: token('instagram-via'),
+          to: token('instagram-to'),
+        },
+        photo: token('photo-fg'),
       },
     },
   },

@@ -2,6 +2,8 @@ export const translations = {
   en: {
     // ── Language switcher ──────────────────────────────────────
     lang_choose: "Choose Language",
+    theme_to_dark:  "Switch to dark mode",
+    theme_to_light: "Switch to light mode",
 
     // ── Nav ───────────────────────────────────────────────────
     nav_about:   "About Us",
@@ -215,6 +217,8 @@ export const translations = {
   ar: {
     // ── Language switcher ──────────────────────────────────────
     lang_choose: "اختر اللغة",
+    theme_to_dark:  "التبديل إلى الوضع الداكن",
+    theme_to_light: "التبديل إلى الوضع الفاتح",
 
     // ── Nav ───────────────────────────────────────────────────
     nav_about:   "من نحن",

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
-import { Globe, Check, CaretDown } from '@phosphor-icons/react'
+import { Globe, Check, CaretDown, CircleHalf } from '@phosphor-icons/react'
 import { useLang } from '../context/languageStore'
+import { useTheme } from '../utils/themeStore'
 
 const LANGS = [
   { code: 'en', label: 'English' },
@@ -22,17 +23,17 @@ function LangDropdown({ lang, setLang, t }) {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Select language"
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[rgb(45,52,54)] hover:bg-gray-100 transition-colors duration-200"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-dark hover:bg-dark/5 transition-colors duration-200"
       >
-        <Globe className="w-4 h-4 text-[#2d5a4e]" weight="duotone" />
-        <span className="text-xs font-semibold text-gray-500">{lang.toUpperCase()}</span>
-        <CaretDown className={`w-3 h-3 text-gray-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <Globe className="w-4 h-4 text-primary-text" weight="duotone" />
+        <span className="text-xs font-semibold text-muted">{lang.toUpperCase()}</span>
+        <CaretDown className={`w-3 h-3 text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="absolute top-full mt-2 end-0 w-44 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden z-50">
-          <div className="px-4 py-3 border-b border-gray-100">
-            <p className="text-xs font-bold text-gray-400 tracking-wide">{t('lang_choose')}</p>
+        <div className="absolute top-full mt-2 end-0 w-44 bg-card rounded-2xl shadow-xl border border-line overflow-hidden z-50">
+          <div className="px-4 py-3 border-b border-line">
+            <p className="text-xs font-bold text-muted tracking-wide">{t('lang_choose')}</p>
           </div>
           {LANGS.map((l) => (
             <button
@@ -40,20 +41,41 @@ function LangDropdown({ lang, setLang, t }) {
               onClick={() => { setLang(l.code); setOpen(false) }}
               className={`w-full flex items-center justify-between px-4 py-3 text-sm transition-colors duration-150 ${
                 lang === l.code
-                  ? 'bg-[#f0f7f4] text-[#2d5a4e] font-semibold'
-                  : 'text-[rgb(45,52,54)] hover:bg-gray-50'
+                  ? 'bg-primary-soft text-primary-text font-semibold'
+                  : 'text-dark hover:bg-dark/5'
               }`}
             >
               <span className="flex items-center gap-2.5">
                 <span>{l.label}</span>
-                <span className="text-xs font-bold text-gray-400">{l.code.toUpperCase()}</span>
+                <span className="text-xs font-bold text-muted">{l.code.toUpperCase()}</span>
               </span>
-              {lang === l.code && <Check className="w-4 h-4 text-[#2d5a4e]" weight="bold" />}
+              {lang === l.code && <Check className="w-4 h-4 text-primary-text" weight="bold" />}
             </button>
           ))}
         </div>
       )}
     </div>
+  )
+}
+
+// Theme switch: a half-filled disc that turns over when the mode changes.
+// Sits beside the language switch and shares its button shape.
+function ThemeToggle({ t }) {
+  const { theme, toggleTheme } = useTheme()
+  const isDark = theme === 'dark'
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={t(isDark ? 'theme_to_light' : 'theme_to_dark')}
+      title={t(isDark ? 'theme_to_light' : 'theme_to_dark')}
+      className="flex items-center justify-center w-9 h-9 rounded-lg text-primary-text hover:bg-dark/5 transition-colors duration-200"
+    >
+      <span className={`flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isDark ? 'rotate-180' : ''}`}>
+        <CircleHalf className="w-5 h-5" weight="duotone" />
+      </span>
+    </button>
   )
 }
 
@@ -77,27 +99,23 @@ export default function Header() {
   ]
 
   return (
-    <header style={{
-      position: 'sticky', top: 0, zIndex: 50,
-      borderBottomWidth: '1px', borderColor: 'rgb(243 244 246)',
-      backgroundColor: 'rgb(248 250 249 / 0.9)',
-      backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
-      boxShadow: scrolled ? '0 2px 16px rgba(45,90,78,0.08)' : 'none',
-      transition: 'box-shadow 0.3s',
-    }}>
+    <header
+      className="sticky top-0 z-50 border-b border-line bg-cream/90 backdrop-blur-md transition-shadow duration-300"
+      style={{ boxShadow: scrolled ? 'var(--shadow-header)' : 'none' }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
 
         {/* Logo — always LTR */}
         <a href="#" className="flex items-center gap-2 flex-shrink-0" dir="ltr">
           <img src={`${import.meta.env.BASE_URL}images/team/doctor.jpeg`} alt="Dr. Ahmed Galal" style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center 10%' }} />
-          <span className="font-bold text-[#2d5a4e] text-lg tracking-tight">Dr. Ahmed Galal</span>
+          <span className="font-bold text-primary-text text-lg tracking-tight">Dr. Ahmed Galal</span>
         </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href}
-              className="text-sm font-medium text-[rgb(45,52,54)] hover:text-[#2d5a4e] transition-colors duration-200">
+              className="text-sm font-medium text-dark hover:text-primary-text transition-colors duration-200">
               {link.label}
             </a>
           ))}
@@ -106,10 +124,11 @@ export default function Header() {
         {/* Desktop right controls — always LTR so switcher stays consistent */}
         <div className="hidden md:flex items-center gap-3" dir="ltr">
           <LangDropdown lang={lang} setLang={setLang} t={t} />
-          <a href="tel:+20111333472" className="text-sm font-medium text-[#2d5a4e] hover:underline hidden lg:block">
+          <ThemeToggle t={t} />
+          <a href="tel:+20111333472" className="text-sm font-medium text-primary-text hover:underline hidden lg:block">
             +20 111 333 7472
           </a>
-          <a href="#contact" className="bg-[#2d5a4e] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-[#234840] transition-colors duration-200">
+          <a href="#contact" className="bg-primary text-primary-fg text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-primary-hover transition-colors duration-200">
             {t('nav_cta')}
           </a>
         </div>
@@ -117,25 +136,26 @@ export default function Header() {
         {/* Mobile controls */}
         <div className="md:hidden flex items-center gap-1" dir="ltr">
           <LangDropdown lang={lang} setLang={setLang} t={t} />
-          <button className="p-2 rounded-lg hover:bg-gray-100" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-            <div className="w-5 h-0.5 bg-[rgb(45,52,54)] mb-1.5" />
-            <div className="w-5 h-0.5 bg-[rgb(45,52,54)] mb-1.5" />
-            <div className="w-5 h-0.5 bg-[rgb(45,52,54)]" />
+          <ThemeToggle t={t} />
+          <button className="p-2 rounded-lg hover:bg-dark/5" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+            <div className="w-5 h-0.5 bg-dark mb-1.5" />
+            <div className="w-5 h-0.5 bg-dark mb-1.5" />
+            <div className="w-5 h-0.5 bg-dark" />
           </button>
         </div>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-4 pb-4">
+        <div className="md:hidden bg-card border-t border-line px-4 pb-4">
           {navLinks.map((link) => (
             <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}
-              className="block py-3 text-sm font-medium text-[rgb(45,52,54)] hover:text-[#2d5a4e] border-b border-gray-50">
+              className="block py-3 text-sm font-medium text-dark hover:text-primary-text border-b border-line-soft">
               {link.label}
             </a>
           ))}
           <a href="#contact" onClick={() => setMenuOpen(false)}
-            className="block mt-3 bg-[#2d5a4e] text-white text-sm font-semibold px-5 py-2.5 rounded-lg text-center">
+            className="block mt-3 bg-primary text-primary-fg text-sm font-semibold px-5 py-2.5 rounded-lg text-center">
             {t('nav_cta')}
           </a>
         </div>
