@@ -32,31 +32,31 @@ function Modal({ service, onClose, t }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-      <div className="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+      <div className="relative bg-card rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="relative h-52 overflow-hidden rounded-t-2xl">
           <img src={service.img} alt={t(service.titleKey)} onError={(e) => handleImageError(e, t(service.titleKey))} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center text-gray-700 hover:bg-white" aria-label="Close">
+          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-card/90 rounded-full flex items-center justify-center text-body hover:bg-card" aria-label="Close">
             <X weight="bold" className="w-4 h-4" />
           </button>
           <div className="absolute bottom-4 left-5 flex items-center gap-2">
-            <service.Icon className="w-6 h-6 text-white" weight="duotone" />
-            <h3 className="text-white font-bold text-lg leading-tight">{t(service.titleKey)}</h3>
+            <service.Icon className="w-6 h-6 text-photo" weight="duotone" />
+            <h3 className="text-photo font-bold text-lg leading-tight">{t(service.titleKey)}</h3>
           </div>
         </div>
         <div className="p-6">
-          <p className="text-gray-600 leading-relaxed mb-5">{t(service.descKey)}</p>
+          <p className="text-body leading-relaxed mb-5">{t(service.descKey)}</p>
           <div className="mb-6">
-            <p className="text-xs font-bold text-[#836d51] uppercase tracking-widest mb-3">{t('services_included')}</p>
+            <p className="text-xs font-bold text-accent-text uppercase tracking-widest mb-3">{t('services_included')}</p>
             <ul className="space-y-2">
               {service.details.map((d) => (
-                <li key={d} className="flex items-start gap-2 text-sm text-gray-600">
-                  <Check className="text-[#2d5a4e] w-4 h-4 mt-0.5 flex-shrink-0" weight="bold" />{d}
+                <li key={d} className="flex items-start gap-2 text-sm text-body">
+                  <Check className="text-primary-text w-4 h-4 mt-0.5 flex-shrink-0" weight="bold" />{d}
                 </li>
               ))}
             </ul>
           </div>
-          <a href="#contact" onClick={onClose} className="block w-full bg-[#2d5a4e] text-white font-semibold py-3.5 rounded-xl text-center hover:bg-[#234840] transition-colors duration-200">
+          <a href="#contact" onClick={onClose} className="block w-full bg-primary text-primary-fg font-semibold py-3.5 rounded-xl text-center hover:bg-primary-hover transition-colors duration-200">
             {t('services_book')}
           </a>
         </div>
@@ -70,18 +70,18 @@ function ServiceCard({ service, onClick, t }) {
 
   return (
     <div ref={ref} onClick={onClick}
-      className="card-hover bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 cursor-pointer group">
+      className="card-hover bg-card rounded-xl overflow-hidden shadow-sm border border-line cursor-pointer group">
       <div className="relative overflow-hidden h-44">
         <img src={service.img} alt={t(service.titleKey)} onError={(e) => handleImageError(e, t(service.titleKey))}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-        <div className="absolute bottom-2 right-2 bg-white/90 rounded-full px-2 py-0.5 text-xs font-semibold text-[#2d5a4e] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1">
+        <div className="absolute bottom-2 right-2 bg-card/90 rounded-full px-2 py-0.5 text-xs font-semibold text-primary-text opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1">
           {t('services_view')} <ArrowUpRight className="w-3 h-3" />
         </div>
       </div>
       <div className="p-4 flex items-center gap-3">
-        <service.Icon className="w-5 h-5 text-[#2d5a4e]" weight="duotone" />
-        <p className="font-semibold text-sm text-[rgb(45,52,54)] leading-tight">{t(service.titleKey)}</p>
+        <service.Icon className="w-5 h-5 text-primary-text" weight="duotone" />
+        <p className="font-semibold text-sm text-dark leading-tight">{t(service.titleKey)}</p>
       </div>
     </div>
   )
@@ -92,12 +92,12 @@ export default function Services() {
   const { t } = useLang()
 
   return (
-    <section id="services" className="bg-[#f9f7f4] py-20 lg:py-28">
+    <section id="services" className="bg-cream py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <p className="text-[#836d51] text-xs font-bold tracking-widest uppercase mb-3">{t('services_badge')}</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-[rgb(45,52,54)] mb-4">{t('services_title')}</h2>
-          <p className="text-gray-500 max-w-xl mx-auto">{t('services_subtitle')}</p>
+          <p className="text-accent-text text-xs font-bold tracking-widest uppercase mb-3">{t('services_badge')}</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-4">{t('services_title')}</h2>
+          <p className="text-muted max-w-xl mx-auto">{t('services_subtitle')}</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
           {servicesMeta.map((s) => (

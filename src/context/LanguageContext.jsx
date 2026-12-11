@@ -10,11 +10,9 @@ export function LanguageProvider({ children }) {
     if (lang === 'ar') {
       html.dir = 'rtl'
       html.lang = 'ar'
-      html.style.fontFamily = '"Cairo", sans-serif'
     } else {
       html.dir = 'ltr'
       html.lang = 'en'
-      html.style.fontFamily = '"Plus Jakarta Sans", sans-serif'
     }
   }, [lang])
 

@@ -31,8 +31,8 @@ const tabsMeta = [
 ]
 
 const tagColors = {
-  why_popular:     'bg-[#2d5a4e] text-white',
-  why_recommended: 'bg-[#c9a87c] text-[rgb(45,52,54)]',
+  why_popular:     'bg-primary text-primary-fg',
+  why_recommended: 'bg-accent text-accent-fg',
 }
 
 function ServiceCard({ card, t }) {
@@ -40,21 +40,21 @@ function ServiceCard({ card, t }) {
 
   return (
     <div ref={ref}
-      className="card-hover bg-white rounded-xl p-6 shadow-sm border border-gray-100 flex flex-col gap-3">
-      <div className="w-12 h-12 bg-[#f0f7f4] rounded-xl flex items-center justify-center">
-        <card.Icon className="w-6 h-6 text-[#2d5a4e]" weight="duotone" />
+      className="card-hover bg-card rounded-xl p-6 shadow-sm border border-line flex flex-col gap-3">
+      <div className="w-12 h-12 bg-primary-soft rounded-xl flex items-center justify-center">
+        <card.Icon className="w-6 h-6 text-primary-text" weight="duotone" />
       </div>
       <div className="flex items-start justify-between gap-2">
-        <h3 className="font-bold text-[rgb(45,52,54)] text-sm leading-snug">{t(card.titleKey)}</h3>
+        <h3 className="font-bold text-dark text-sm leading-snug">{t(card.titleKey)}</h3>
         {card.tagKey && (
-          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full flex-shrink-0 ${tagColors[card.tagKey] || 'bg-gray-100 text-gray-600'}`}>
+          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full flex-shrink-0 ${tagColors[card.tagKey] || 'bg-dark/10 text-body'}`}>
             {t(card.tagKey)}
           </span>
         )}
       </div>
-      <p className="text-gray-500 text-xs leading-relaxed flex-1">{t(card.descKey)}</p>
-      <div className="pt-2 border-t border-gray-100">
-        <a href="#contact" className="text-xs font-semibold text-[#2d5a4e] border border-[#2d5a4e] px-3 py-1.5 rounded-lg hover:bg-[#2d5a4e] hover:text-white transition-colors duration-200">
+      <p className="text-muted text-xs leading-relaxed flex-1">{t(card.descKey)}</p>
+      <div className="pt-2 border-t border-line">
+        <a href="#contact" className="text-xs font-semibold text-primary-text border border-primary-text px-3 py-1.5 rounded-lg hover:bg-primary hover:text-primary-fg transition-colors duration-200">
           {t('why_book_now')}
         </a>
       </div>
@@ -67,19 +67,19 @@ export default function WhyChoose() {
   const { t } = useLang()
 
   return (
-    <section className="bg-white py-20 lg:py-28">
+    <section className="bg-card py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-[#836d51] text-xs font-bold tracking-widest uppercase mb-3">{t('why_badge')}</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-[rgb(45,52,54)] mb-4">{t('why_title')}</h2>
-          <p className="text-gray-500 max-w-xl mx-auto">{t('why_subtitle')}</p>
+          <p className="text-accent-text text-xs font-bold tracking-widest uppercase mb-3">{t('why_badge')}</p>
+          <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-4">{t('why_title')}</h2>
+          <p className="text-muted max-w-xl mx-auto">{t('why_subtitle')}</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {tabsMeta.map((tab, i) => (
             <button key={tab.labelKey} onClick={() => setActiveTab(i)}
               className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 ${
-                activeTab === i ? 'bg-[#2d5a4e] text-white shadow-md' : 'bg-[#f0f7f4] text-[#2d5a4e] hover:bg-[#d4e8e0]'
+                activeTab === i ? 'bg-primary text-primary-fg shadow-md' : 'bg-primary-soft text-primary-text hover:bg-primary-soft-hover'
               }`}>
               {t(tab.labelKey)}
             </button>
