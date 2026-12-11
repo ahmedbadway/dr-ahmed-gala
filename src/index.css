@@ -220,12 +220,6 @@ html:lang(ar) .uppercase { text-transform: none; }
   transform: translateY(-5px);
 }
 
-/* Testimonials row: Testimonials.jsx hides it inline and adds .fade-in-up once it scrolls into view. */
-.fade-in-up {
-  opacity: 1 !important;
-  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 /* ── Pill link (Hero, About, Services dialog) ─────────────────────────── */
 .pill-link {
   transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out);
@@ -279,7 +273,6 @@ html:lang(ar) .uppercase { text-transform: none; }
   html { scroll-behavior: auto; }
   .card-hover,
   .card-hover:hover { transition: none; transform: none; }
-  .fade-in-up { animation: none; }
   .pill-link:active { transform: none; }
   .pill-link:hover .pill-arrow,
   [dir="rtl"] .pill-link:hover .pill-arrow,

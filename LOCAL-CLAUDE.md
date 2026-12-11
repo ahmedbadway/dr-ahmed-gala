@@ -18,11 +18,11 @@
 ## 📱 Contact & Social
 - **WhatsApp (international, digits only, e.g. 201001234567):** 201113337472 (the site lists one "Phone / WhatsApp" number)
 - **Phone:** +20 111 333 7472
-- **Email:**
-- **Instagram:**
-- **TikTok:**
+- **Email:** galal.ahmedamer@gmail.com (taken from the existing site; confirm it is the clinic's public address)
+- **Instagram:** drahmedgalal.g (from the existing site)
+- **TikTok:** drahmedgalal_g (from the existing site)
 - **Facebook:**
-- **Google Maps link / address:** Sheikh Zayed Clinic and New Cairo Clinic (street addresses and map links not provided yet)
+- **Google Maps link / address:** Sheikh Zayed: Izar Plaza Mall, Palm Hills (Wed 3 to 8 PM). New Cairo: Concord Plaza Mall, 90th Street (Mon 5 to 9 PM, Tue 1 to 8 PM). Map links `[PLACEHOLDER]` in Config.js; the Directions link appears once one is filled
 - **Old website:**
 
 ---
@@ -49,8 +49,8 @@
 - **Contact method:** contact form, phone call, and WhatsApp
 - **Services or products:** (list, with prices if shown)
 - **Copy (text):** provided by client / Claude writes it (Arabic + English)
-- **Testimonials:** provided / not needed
-- **Gallery / portfolio items:** (how many, which categories)
+- **Testimonials:** 4 reviews from the first version of the site, NOT confirmed as real. They live in `REVIEWS` in Config.js (`show: true` for now). Waiting on Ahmed
+- **Gallery / portfolio items:** lip fillers only (3 real watermarked photos). Full face, skin and hair are `show: false` until real photos with patient consent arrive
 
 ---
 
@@ -71,5 +71,7 @@
 ---
 
 ## 💬 Notes
-- Source of every filled value above is `src/translations.js`. Years of experience, email, Instagram, TikTok and the patient numbers shown in the hero live in components, not in translations, so they are left empty on purpose until Ahmed confirms them.
-- Claimed in the About copy: 5,000+ patients and 98% satisfaction rate (client claim, not verified).
+- **Client-editable values live in `src/data/Config.js`:** contact details, both clinics (address, hours, map link), the reviews list and the before/after gallery flags. Links are built in `src/utils/ConfigHelpers.js`; an empty value hides its link or row.
+- **Image guide for the client:** `public/images/README.md` (Egyptian Arabic). This project uses `public/images/` with exact filenames; there is no auto-WebP step, so extensions must match.
+- **Numeric claims waiting on Ahmed (do not change until he confirms):** 5+ years (Hero stats, About "5+"), 5,000+ patients and 98% satisfaction (Hero stats, `about_stats_line` in both languages). The old 5.0 rating badge was removed with the Hero redesign. Also unverified: "Board Certified", "FDA-approved products" (FAQ a6), "100% evidence-based", "within 24 hours" (contact copy), and 5/5 stars on every review.
+- **EmailJS:** keys are hardcoded in `Contact.jsx` (service `ahmedbooks`), which looks like Ahmed's own account. CLAUDE.md wants them in `.env` and on the client's account; waiting on Ahmed before moving them.

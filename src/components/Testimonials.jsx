@@ -1,69 +1,86 @@
-import { useEffect, useRef } from 'react'
+import { useId } from 'react'
 import { Star } from '@phosphor-icons/react'
 import { useLang } from '../context/languageStore'
+import { REVIEWS } from '../data/Config'
+import { pick } from '../utils/ConfigHelpers'
+import { FadeUp, MaskLine, MotionScope } from './Reveal'
 
-const testimonialsMeta = [
-  { nameKey: 'test1_name', roleKey: 'test1_role', textKey: 'test1_text', stars: 5, avatar: 'https://placehold.co/80x80/d4e8e0/2d5a4e?text=SM' },
-  { nameKey: 'test2_name', roleKey: 'test2_role', textKey: 'test2_text', stars: 5, avatar: 'https://placehold.co/80x80/e8d4e0/5a2d4e?text=MK' },
-  { nameKey: 'test3_name', roleKey: 'test3_role', textKey: 'test3_text', stars: 5, avatar: 'https://placehold.co/80x80/d4dce8/2d405a?text=OR' },
-  { nameKey: 'test4_name', roleKey: 'test4_role', textKey: 'test4_text', stars: 5, avatar: 'https://placehold.co/80x80/e8e0d4/5a4e2d?text=NS' },
-]
+const ARABIC = /\p{Script=Arabic}/u
 
-function Stars({ count }) {
+// Up to two initials from the name as written: "Sarah M." gives "SM", "سارة م." gives "س م".
+// Arabic initials are kept apart with a zero-width non-joiner so the letters do not connect.
+function initials(name) {
+  const letters = name
+    .split(/\s+/)
+    .map((word) => word.replace(/[^\p{L}]/gu, '').charAt(0))
+    .filter(Boolean)
+    .slice(0, 2)
+  return letters.join(ARABIC.test(letters[0] ?? '') ? '‌' : '').toUpperCase()
+}
+
+// Initials seal: a thin outer ring around a tinted disc. Decorative; the name is printed beside it.
+function Monogram({ name }) {
   return (
-    <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} weight="fill" className="text-yellow-400 w-3.5 h-3.5" />
+    <span aria-hidden="true" className="block size-14 shrink-0 rounded-full border border-primary-text/25 p-1">
+      <span className="grid size-full place-items-center rounded-full bg-primary-soft text-base font-medium tracking-[0.08em] text-primary-text">
+        {initials(name)}
+      </span>
+    </span>
+  )
+}
+
+function Rating({ stars, label }) {
+  return (
+    <span role="img" aria-label={label} className="mt-2 flex gap-0.5 text-accent-text">
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star key={i} weight={i < stars ? 'fill' : 'regular'} className="size-3.5" aria-hidden="true" />
       ))}
-    </div>
+    </span>
   )
 }
 
 export default function Testimonials() {
-  const ref = useRef(null)
-  const { t } = useLang()
+  const { t, lang } = useLang()
+  const headingId = useId()
 
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add('fade-in-up') },
-      { threshold: 0.1 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+  if (!REVIEWS.show || REVIEWS.list.length === 0) return null
 
   return (
-    <section className="bg-card py-20 lg:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <p className="text-accent-text text-xs font-bold tracking-widest uppercase mb-3">{t('test_badge')}</p>
-          <h2 className="text-3xl lg:text-4xl font-bold text-dark mb-4">
-            {t('test_title1')}{' '}
-            <span className="text-primary-text italic">{t('test_title2')}</span>
+    <MotionScope>
+      <section id="reviews" aria-labelledby={headingId} className="bg-card py-20 lg:py-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id={headingId} className="text-4xl font-semibold leading-[1.08] tracking-tight text-dark sm:text-5xl lg:text-6xl">
+            <MaskLine inView>{t('test_title')}</MaskLine>
           </h2>
-          <p className="text-muted max-w-xl mx-auto">{t('test_subtitle')}</p>
-        </div>
+          <FadeUp as="p" delay={0.12} className="mt-5 max-w-[52ch] text-lg leading-relaxed text-body">
+            {t('test_subtitle')}
+          </FadeUp>
 
-        <div ref={ref} style={{ opacity: 0, scrollbarWidth: 'none' }}
-          className="flex gap-5 overflow-x-auto pb-4 md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible">
-          {testimonialsMeta.map((item) => (
-            <div key={item.nameKey}
-              className="card-hover bg-cream rounded-2xl p-6 shadow-sm border border-line flex-shrink-0 w-72 md:w-auto flex flex-col gap-4">
-              <Stars count={item.stars} />
-              <p className="text-body text-sm leading-relaxed flex-1">"{t(item.textKey)}"</p>
-              <div className="flex items-center gap-3 pt-3 border-t border-line">
-                <img src={item.avatar} alt={t(item.nameKey)} className="w-10 h-10 rounded-full object-cover" />
-                <div>
-                  <p className="font-bold text-sm text-dark">{t(item.nameKey)}</p>
-                  <p className="text-xs text-muted">{t(item.roleKey)}</p>
-                </div>
-              </div>
-            </div>
-          ))}
+          {/* One review per row: the words lead, the patient sits at the inline start on wider screens. */}
+          <ul className="mt-12 divide-y divide-line border-y border-line md:mt-16">
+            {REVIEWS.list.map((review, i) => {
+              const name = pick(review.name, lang)
+              return (
+                <FadeUp as="li" key={`${review.name.en}-${i}`} delay={(i % 2) * 0.06}>
+                  <figure className="grid gap-6 py-9 md:grid-cols-12 md:gap-10 md:py-12">
+                    <blockquote className="text-xl leading-relaxed text-dark text-pretty md:col-span-8 md:col-start-5 md:row-start-1 lg:text-[1.375rem]">
+                      <p>{pick(review.text, lang)}</p>
+                    </blockquote>
+                    <figcaption className="flex items-center gap-4 md:col-span-4 md:col-start-1 md:row-start-1 md:flex-col md:items-start md:gap-5">
+                      <Monogram name={name} />
+                      <div>
+                        <p className="font-semibold text-dark">{name}</p>
+                        <p className="text-sm text-muted">{pick(review.treatment, lang)}</p>
+                        <Rating stars={review.stars} label={t('test_rating').replace('{n}', review.stars)} />
+                      </div>
+                    </figcaption>
+                  </figure>
+                </FadeUp>
+              )
+            })}
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </MotionScope>
   )
 }

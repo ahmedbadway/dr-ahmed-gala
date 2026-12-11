@@ -2,8 +2,9 @@ import { LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react'
 import { EASE } from '../utils/Easing'
 
 /*
- * Shared motion vocabulary for Hero, About and Services, so the three sections
- * move the same way: one easing, one viewport rule, vertical moves only
+ * Shared motion vocabulary for the redesigned sections (Hero, About, Services,
+ * Testimonials, Before & After, FAQ, Contact), so they all move the same way:
+ * one easing, one viewport rule, vertical moves only
  * (nothing to mirror in RTL). With reduced motion every helper renders the
  * element in its final state, with no animation at all.
  *
