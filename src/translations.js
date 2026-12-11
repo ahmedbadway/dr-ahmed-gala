@@ -121,9 +121,9 @@ export const translations = {
     ba_photo_alt: "before and after, photo",
 
     // ── FAQ ───────────────────────────────────────────────────
-    faq_badge:    "Knowledge Base",
-    faq_title:    "FAQ's",
-    faq_subtitle: "Here are the questions my patients ask me most often.",
+    faq_title:    "FAQ",
+    faq_heading:  "Frequently Asked Questions",
+    faq_subtitle: "The questions patients ask Dr. Galal most often.",
     faq_cat1:     "Aesthetic Medicine",
     faq_cat2:     "General Skin",
     faq_q1:  "What is the difference between Botox and Fillers?",
@@ -321,9 +321,9 @@ export const translations = {
     ba_photo_alt: "قبل وبعد، صورة",
 
     // ── FAQ ───────────────────────────────────────────────────
-    faq_badge:    "قاعدة المعرفة",
     faq_title:    "الأسئلة الشائعة",
-    faq_subtitle: "إليك الأسئلة التي يسألني عنها مرضاي كثيراً.",
+    faq_heading:  "الأسئلة الشائعة",
+    faq_subtitle: "أكثر الأسئلة التي يطرحها المرضى على الدكتور جلال.",
     faq_cat1:     "الطب التجميلي",
     faq_cat2:     "البشرة العامة",
     faq_q1:  "ما الفرق بين البوتوكس والفيلر؟",
