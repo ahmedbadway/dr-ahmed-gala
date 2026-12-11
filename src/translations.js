@@ -114,15 +114,11 @@ export const translations = {
     test_subtitle: "Hear directly from our patients about their experience at Dr. Ahmed Galal Clinic.",
     test_rating:   "Rated {n} out of 5",
 
-    // ── BeforeAfter ───────────────────────────────────────────
-    ba_badge:    "Real Transformations",
+    // ── BeforeAfter (categories and photos live in src/data/Config.js) ──
     ba_title1:   "Before & After",
     ba_title2:   "Gallery",
-    ba_subtitle: "Real results from Dr. Ahmed Galal's patients — natural enhancement, medical precision.",
-    ba_g1: "Lip Fillers",
-    ba_g2: "Full Face",
-    ba_g3: "Skin Treatments",
-    ba_g4: "Hair & Scalp",
+    ba_subtitle: "Real results from Dr. Ahmed Galal's patients. Natural enhancement, medical precision.",
+    ba_photo_alt: "before and after, photo",
 
     // ── FAQ ───────────────────────────────────────────────────
     faq_badge:    "Knowledge Base",
@@ -320,15 +316,11 @@ export const translations = {
     test_subtitle: "اسمع مباشرة من مرضانا عن تجربتهم في عيادة الدكتور أحمد جلال.",
     test_rating:   "التقييم {n} من 5",
 
-    // ── BeforeAfter ───────────────────────────────────────────
-    ba_badge:    "تحولات حقيقية",
+    // ── BeforeAfter (categories and photos live in src/data/Config.js) ──
     ba_title1:   "قبل وبعد",
     ba_title2:   "معرض الصور",
-    ba_subtitle: "نتائج حقيقية من مرضى الدكتور أحمد جلال — تحسين طبيعي بدقة طبية.",
-    ba_g1: "فيلر الشفاه",
-    ba_g2: "الوجه الكامل",
-    ba_g3: "علاجات البشرة",
-    ba_g4: "الشعر وفروة الرأس",
+    ba_subtitle: "نتائج حقيقية من مرضى الدكتور أحمد جلال. تحسين طبيعي بدقة طبية.",
+    ba_photo_alt: "قبل وبعد، صورة",
 
     // ── FAQ ───────────────────────────────────────────────────
     faq_badge:    "قاعدة المعرفة",
