@@ -14,6 +14,14 @@ const EMAILJS_KEY      = 'ju5jjkSKHDueNCnrd'
 const TREATMENT_KEYS = ['treat_opt1', 'treat_opt2', 'treat_opt3', 'treat_opt4', 'treat_opt5', 'treat_opt6']
 const EMPTY_FORM = { name: '', phone: '', email: '', treatment: '', message: '' }
 
+// One request per visitor every 30 seconds, and none from automated browsers.
+const SEND_OPTIONS = {
+  publicKey: EMAILJS_KEY,
+  blockHeadless: true,
+  limitRate: { id: 'booking', throttle: 30000 },
+}
+const TOO_MANY_REQUESTS = 429
+
 const FIELD =
   'block w-full border border-muted/80 bg-cream px-4 text-dark transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-primary-text focus:outline-none focus:ring-2 focus:ring-primary-text/20'
 const LABEL = 'mb-2 block text-sm font-semibold text-dark'
@@ -33,6 +41,7 @@ function BookingForm({ t }) {
   const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle')
   const doneRef = useRef(null)
+  const trapRef = useRef(null)
   const id = useId()
   const sending = status === 'sending'
 
@@ -45,13 +54,18 @@ function BookingForm({ t }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // Hidden field: people never see it, automated senders fill it in.
+    if (trapRef.current?.value) {
+      setStatus('error')
+      return
+    }
     setStatus('sending')
     try {
-      await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, { ...form }, EMAILJS_KEY)
+      await emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, { ...form }, SEND_OPTIONS)
       setStatus('success')
       setForm(EMPTY_FORM)
-    } catch {
-      setStatus('error')
+    } catch (error) {
+      setStatus(error?.status === TOO_MANY_REQUESTS ? 'wait' : 'error')
     }
   }
 
@@ -72,17 +86,18 @@ function BookingForm({ t }) {
 
   return (
     <form onSubmit={handleSubmit} aria-busy={sending} className="grid gap-5 sm:grid-cols-2">
+      <input ref={trapRef} type="text" name="contact_ref" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <Field label={t('contact_lbl_name')} id={`${id}-name`}>
-        <input id={`${id}-name`} type="text" name="name" required autoComplete="name"
+        <input id={`${id}-name`} type="text" name="name" required maxLength={80} autoComplete="name"
           value={form.name} onChange={handleChange} placeholder={t('contact_ph_name')} className={`${FIELD} h-12`} />
       </Field>
       <Field label={t('contact_lbl_phone')} id={`${id}-phone`}>
-        <input id={`${id}-phone`} type="tel" name="phone" required autoComplete="tel" inputMode="tel" dir="ltr"
+        <input id={`${id}-phone`} type="tel" name="phone" required maxLength={20} autoComplete="tel" inputMode="tel" dir="ltr"
           value={form.phone} onChange={handleChange} placeholder={t('contact_ph_phone')} className={`${FIELD} h-12 rtl:text-end`} />
       </Field>
       <div className="sm:col-span-2">
         <Field label={t('contact_lbl_email')} id={`${id}-email`}>
-          <input id={`${id}-email`} type="email" name="email" autoComplete="email" dir="ltr"
+          <input id={`${id}-email`} type="email" name="email" maxLength={120} autoComplete="email" dir="ltr"
             value={form.email} onChange={handleChange} placeholder={t('contact_ph_email')} className={`${FIELD} h-12 rtl:text-end`} />
         </Field>
       </div>
@@ -102,14 +117,14 @@ function BookingForm({ t }) {
       </div>
       <div className="sm:col-span-2">
         <Field label={t('contact_lbl_msg')} id={`${id}-msg`}>
-          <textarea id={`${id}-msg`} name="message" rows={4}
+          <textarea id={`${id}-msg`} name="message" rows={4} maxLength={1000}
             value={form.message} onChange={handleChange} placeholder={t('contact_ph_msg')} className={`${FIELD} resize-none py-3`} />
         </Field>
       </div>
 
-      {status === 'error' && (
+      {(status === 'error' || status === 'wait') && (
         <div role="alert" className="bg-danger/10 px-4 py-3 text-sm leading-relaxed text-danger sm:col-span-2">
-          {t('contact_error')}
+          {t(status === 'wait' ? 'contact_wait' : 'contact_error')}
           {LINKS.whatsapp && (
             <>
               {' '}
